@@ -13,6 +13,28 @@
 | **Author** | PocketAI for Leo |
 | **License** | MIT |
 | **Category** | Search |
+| **Required Env Vars** | `GOOGLE_API_KEY`, `GOOGLE_CX` |
+
+---
+
+## 🔐 Required Environment Variables
+
+**This skill requires the following environment variables:**
+
+| Variable | Description | Required | How to Get |
+|----------|-------------|----------|------------|
+| `GOOGLE_API_KEY` | Google Custom Search API key | ✅ Yes | https://console.cloud.google.com/ |
+| `GOOGLE_CX` | Custom Search Engine ID | ✅ Yes | https://programmablesearchengine.google.com/ |
+
+**Configuration:**
+```bash
+export GOOGLE_API_KEY="your_google_api_key"
+export GOOGLE_CX="your_search_engine_id"
+```
+
+---
+
+## ✨ Features
 
 ---
 

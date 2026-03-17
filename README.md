@@ -8,6 +8,26 @@
 
 ---
 
+## 🔐 Required Environment Variables
+
+⚠️ **This skill requires API credentials:**
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `GOOGLE_API_KEY` | Google Custom Search API key | ✅ Yes |
+| `GOOGLE_CX` | Custom Search Engine ID | ✅ Yes |
+
+**Setup:**
+```bash
+export GOOGLE_API_KEY="your_google_api_key"
+export GOOGLE_CX="your_search_engine_id"
+```
+
+**Get API Key:** https://console.cloud.google.com/  
+**Get CX:** https://programmablesearchengine.google.com/
+
+---
+
 ## ✨ Features
 
 - 🔍 **Google Web Search** - Google Custom Search API
