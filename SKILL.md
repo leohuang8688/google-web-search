@@ -59,8 +59,19 @@ cd ~/.openclaw/workspace/skills
 
 ### Configuration
 
+**Option 1: Using .env file (Recommended)**
+
 ```bash
-# Set Google API credentials
+# Copy the example .env file
+cp .env.example .env
+
+# Edit .env and add your API keys
+nano .env  # or use your favorite editor
+```
+
+**Option 2: Using environment variables**
+
+```bash
 export GOOGLE_API_KEY="your_google_api_key"
 export GOOGLE_CX="your_search_engine_id"
 ```

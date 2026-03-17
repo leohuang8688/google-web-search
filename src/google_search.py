@@ -8,6 +8,13 @@ Search the web using Google Custom Search API.
 import requests
 import os
 from typing import List, Dict, Optional
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+env_path = Path(__file__).parent.parent / '.env'
+if env_path.exists():
+    load_dotenv(env_path)
 
 
 class GoogleSearch:
@@ -18,8 +25,8 @@ class GoogleSearch:
         Initialize Google Search client.
         
         Args:
-            api_key: Google Custom Search API key. If None, will try to load from environment.
-            cx: Custom Search Engine ID. If None, will try to load from environment.
+            api_key: Google Custom Search API key. If None, will try to load from .env or environment.
+            cx: Custom Search Engine ID. If None, will try to load from .env or environment.
         """
         self.api_key = api_key or os.getenv('GOOGLE_API_KEY')
         self.cx = cx or os.getenv('GOOGLE_CX')
