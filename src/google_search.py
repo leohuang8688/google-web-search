@@ -10,6 +10,7 @@ import os
 from typing import List, Dict, Optional
 from pathlib import Path
 from dotenv import load_dotenv
+from tavily import TavilyClient
 
 # Load environment variables from .env file
 env_path = Path(__file__).parent.parent / '.env'
@@ -76,6 +77,63 @@ class GoogleSearch:
         return results
 
 
+class TavilySearch:
+    """Tavily Search client."""
+
+    def __init__(self, api_key: Optional[str] = None):
+        """
+        Initialize Tavily Search client.
+
+        Args:
+            api_key: Tavily API key. If None, will try to load from .env or environment.
+        """
+        self.api_key = api_key or os.getenv('TAVILY_API_KEY')
+
+        if not self.api_key:
+            raise ValueError(
+                "Tavily API key is required. "
+                "Set TAVILY_API_KEY environment variable."
+            )
+
+        self.client = TavilyClient(api_key=self.api_key)
+
+    def search(self, query: str, count: int = 10) -> List[Dict]:
+        """
+        Search the web using Tavily.
+
+        Args:
+            query: Search query string.
+            count: Number of results to return (default: 10).
+
+        Returns:
+            List of search results with title, url, snippet, and display_link.
+        """
+        response = self.client.search(
+            query=query,
+            max_results=count,
+            search_depth="basic",
+        )
+
+        results = []
+        for item in response.get("results", []):
+            url = item.get("url", "N/A")
+            # Extract display link from URL (domain portion)
+            try:
+                from urllib.parse import urlparse
+                display_link = urlparse(url).netloc
+            except Exception:
+                display_link = url
+
+            results.append({
+                'title': item.get('title', 'N/A'),
+                'url': url,
+                'snippet': item.get('content', 'N/A'),
+                'display_link': display_link,
+            })
+
+        return results
+
+
 def google_search(query: str, count: int = 10) -> str:
     """
     Search the web using Google Custom Search.
@@ -88,7 +146,11 @@ def google_search(query: str, count: int = 10) -> str:
         Formatted search results as string.
     """
     try:
-        searcher = GoogleSearch()
+        provider = os.getenv('SEARCH_PROVIDER', 'google').lower()
+        if provider == 'tavily':
+            searcher = TavilySearch()
+        else:
+            searcher = GoogleSearch()
         results = searcher.search(query, count)
         
         if not results:
